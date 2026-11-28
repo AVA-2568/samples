@@ -1,0 +1,127 @@
+[
+  {
+    "remarks": "1. 阻断广告与追踪域名",
+    "outboundTag": "block",
+    "domain": [
+      "geosite:category-ads-all"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "2. 私有域名直连",
+    "outboundTag": "direct",
+    "domain": [
+      "geosite:private"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "3. 私有地址与局域网 IP 直连",
+    "outboundTag": "direct",
+    "ip": [
+      "geoip:private"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "4. 国内公共 DNS IP 直连",
+    "outboundTag": "direct",
+    "ip": [
+      "223.5.5.5",
+      "223.6.6.6",
+      "119.29.29.29",
+      "114.114.114.114"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "5. 海外公共 DNS IP 走代理",
+    "outboundTag": "proxy",
+    "ip": [
+      "1.1.1.1",
+      "1.0.0.1",
+      "8.8.8.8",
+      "8.8.4.4",
+      "9.9.9.9"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "6. BitTorrent 协议直连",
+    "outboundTag": "direct",
+    "protocol": [
+      "bittorrent"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "7. 苹果/谷歌国内服务与系统连通性检测直连",
+    "outboundTag": "direct",
+    "domain": [
+      "geosite:apple-cn",
+      "geosite:google-cn",
+      "domain:ntp.org",
+      "domain:msftconnecttest.com",
+      "domain:msftncsi.com"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "8. 仅阻断海外流量的 QUIC (UDP 443) 强制回退 TCP",
+    "outboundTag": "block",
+    "port": "443",
+    "network": "udp",
+    "domain": [
+      "geosite:youtube",
+      "geosite:geolocation-!cn"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "9. 高优先级海外服务强制代理（AI / 开发 / 通讯）",
+    "outboundTag": "proxy",
+    "domain": [
+      "geosite:category-ai-!cn",
+      "geosite:openai",
+      "geosite:anthropic",
+      "geosite:google-deepmind",
+      "geosite:telegram",
+      "geosite:github",
+      "geosite:google",
+      "geosite:youtube"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "10. Telegram 专属 IP 段强制代理",
+    "outboundTag": "proxy",
+    "ip": [
+      "geoip:telegram"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "11. 常见非大陆域名走代理",
+    "outboundTag": "proxy",
+    "domain": [
+      "geosite:geolocation-!cn"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "12. 国内域名直连",
+    "outboundTag": "direct",
+    "domain": [
+      "geosite:cn"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "13. 国内 IP 段直连（未命中任何规则的流量将自动回落至首出站 proxy）",
+    "outboundTag": "direct",
+    "ip": [
+      "geoip:cn"
+    ],
+    "enabled": true
+  }
+]
