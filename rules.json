@@ -1,9 +1,12 @@
 [
   {
-    "remarks": "1. 阻断广告与追踪域名",
+    "remarks": "1. 阻断广告、追踪与 Google 定位上报（核心防 IP 送中）",
     "outboundTag": "block",
     "domain": [
-      "geosite:category-ads-all"
+      "geosite:category-ads-all",
+      "full:locationhistory-pa.[invalid URL]",
+      "full:userlocation.googleapis.com",
+      "full:geomobileservices-pa.googleapis.com"
     ],
     "enabled": true
   },
@@ -52,14 +55,14 @@
     "enabled": true
   },
   {
-    "remarks": "6. 系统 NTP 时间同步直连（TUN 友好）",
+    "remarks": "6. 系统 NTP 时间同步直连（防代理未连通时时间死锁）",
     "outboundTag": "direct",
     "port": "123",
     "network": "udp",
     "enabled": true
   },
   {
-    "remarks": "7. BitTorrent 协议直连（需开启流量探测，TUN 下建议配合应用白名单）",
+    "remarks": "7. BitTorrent 协议直连（TUN 下建议配合应用白名单）",
     "outboundTag": "direct",
     "protocol": [
       "bittorrent"
@@ -67,41 +70,44 @@
     "enabled": true
   },
   {
-    "remarks": "8. 阻断 QUIC (UDP 443) 强制回退 TCP",
+    "remarks": "8. 仅阻断海外与 Google 的 QUIC (UDP 443) 强制回退 TCP（不误伤国内 App）",
     "outboundTag": "block",
     "port": "443",
     "network": "udp",
+    "domain": [
+      "geosite:google",
+      "geosite:geolocation-!cn"
+    ],
     "enabled": true
   },
   {
-    "remarks": "9. 苹果/游戏国区 CDN、.cn 域名与系统连通性检测直连",
+    "remarks": "9. 防送中前置：Google 全量（含 .cn/@cn）与海外 AI 强制代理",
+    "outboundTag": "proxy",
+    "domain": [
+      "geosite:google",
+      "geosite:category-ai-!cn"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "10. Telegram 与 Google 专属 IP 段强制代理",
+    "outboundTag": "proxy",
+    "ip": [
+      "geoip:telegram",
+      "geoip:google"
+    ],
+    "enabled": true
+  },
+  {
+    "remarks": "11. 苹果/游戏国区 CDN、.cn 域名与 Windows 连通性检测直连",
     "outboundTag": "direct",
     "domain": [
       "geosite:apple-cn",
       "geosite:category-games@cn",
       "geosite:tld-cn",
-      "domain:services.googleapis.cn",
-      "full:dl.google.com",
       "domain:msftconnecttest.com",
       "domain:msftncsi.com",
       "domain:ntp.org"
-    ],
-    "enabled": true
-  },
-  {
-    "remarks": "10. 高优先级海外服务强制代理（覆盖 google@cn 与 AI）",
-    "outboundTag": "proxy",
-    "domain": [
-      "geosite:category-ai-!cn",
-      "geosite:google"
-    ],
-    "enabled": true
-  },
-  {
-    "remarks": "11. Telegram 专属 IP 段强制代理",
-    "outboundTag": "proxy",
-    "ip": [
-      "geoip:telegram"
     ],
     "enabled": true
   },
@@ -122,7 +128,7 @@
     "enabled": true
   },
   {
-    "remarks": "14. 国内 IP 段直连（其余未命中自动回落至 Xray 首出站 proxy，切勿追加兜底规则）",
+    "remarks": "14. 国内 IP 段直连（其余未命中自动回落首出站 proxy，切勿追加兜底规则）",
     "outboundTag": "direct",
     "ip": [
       "geoip:cn"
