@@ -4,7 +4,7 @@
     "outboundTag": "block",
     "domain": [
       "geosite:category-ads-all",
-      "full:locationhistory-pa.[invalid URL]",
+      "full:locationhistory-pa.googleapis.com",
       "full:userlocation.googleapis.com",
       "full:geomobileservices-pa.googleapis.com"
     ],
